@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lunar Links: Gravity Golf</title>
+  <meta name="description" content="Eighteen holes of golf in space. Every world pulls on the ball. Bend your shot around planets, moons, suns and black holes.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Lunar Links">
+  <meta property="og:description" content="Eighteen holes of golf in space. Every world pulls on the ball.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mannp09.github.io/lunar-links/">
+  <meta property="og:image" content="https://mannp09.github.io/lunar-links/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="title">
+  <canvas id="sky" aria-label="The course. Drag back and release to hit the ball, or use the arrow keys to aim and Space to hit." role="application" tabindex="0"></canvas>
+
+  <main class="title">
+    <h1>Lunar Links</h1>
+    <p>Eighteen holes of golf, played through gravity.</p>
+    <div class="title-buttons">
+      <button class="cta" id="start" type="button">Tee Off</button>
+      <button class="glass" id="title-card" type="button">Scorecard</button>
+    </div>
+    <p class="credit">Made by <a href="https://mannp.com">Mann Patel</a>. <a href="https://github.com/mannp09/lunar-links">Source on GitHub</a></p>
+  </main>
+
+  <header class="hud">
+    <div>
+      <p class="small" id="hole-number"></p>
+      <h2 id="hole-name"></h2>
+    </div>
+    <dl>
+      <div><dt>Par</dt><dd id="par"></dd></div>
+      <div><dt>Strokes</dt><dd id="strokes"></dd></div>
+    </dl>
+  </header>
+
+  <footer class="hud">
+    <p id="hint" aria-live="polite"></p>
+    <div class="tools">
+      <button class="round" id="retry" type="button" aria-label="Restart this hole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M7.5 3v4h4"/></svg></button>
+      <button class="round" id="open-card" type="button" aria-label="Scorecard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM9 8.5h6M9 12h6M9 15.5h4"/></svg></button>
+      <button class="round" id="sound" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></button>
+    </div>
+  </footer>
+
+  <section class="result" id="result" aria-live="polite" hidden>
+    <h2 id="result-name"></h2>
+    <p id="result-text"></p>
+    <div class="result-buttons">
+      <button class="cta" id="next" type="button">Next Hole</button>
+      <button class="glass" id="again" type="button">Play It Again</button>
+    </div>
+  </section>
+
+  <dialog class="card" id="card" aria-labelledby="card-title">
+    <div class="card-head">
+      <div>
+        <h2 id="card-title">Scorecard</h2>
+        <p id="card-text"></p>
+      </div>
+      <button class="round" id="card-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    </div>
+    <div class="nines" id="nines"></div>
+    <div class="card-buttons">
+      <button class="cta" id="share" type="button" hidden>Copy Score</button>
+      <button class="glass" id="new-round" type="button">New Round</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Lunar Links needs JavaScript to fly the ball.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
