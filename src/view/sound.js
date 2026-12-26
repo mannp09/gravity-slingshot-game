@@ -44,7 +44,7 @@ export class Sound {
   lost() {
     this.tone(320, 90, 0.6, { type: 'triangle' });
   }
-  home() {
+  hit() {
     [392, 494, 587, 784].forEach((f, k) => this.tone(f, f, 0.9, { delay: k * 0.09, gain: 0.09 }));
   }
 }
