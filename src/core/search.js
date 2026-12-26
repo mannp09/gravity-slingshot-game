@@ -61,6 +61,31 @@ function apart(landings, most) {
   return [...seen.values()].slice(0, most);
 }
 
+/**
+ * How well a launch survives a slightly unsteady hand: the share of nearby launches,
+ * up to 0.4 degrees and 0.4% of power away, that still hit with at least `bend` of curve.
+ */
+export function sturdiness(level, from, { angle, power }, bend = 0) {
+  let good = 0;
+  let tried = 0;
+  for (let a = -2; a <= 2; a++) {
+    for (let p = -2; p <= 2; p++) {
+      const end = fly(level, from, { angle: angle + (a * 0.2 * Math.PI) / 180, power: power + p * 0.002 });
+      if (end.kind === 'hit' && end.bend >= bend) good++;
+      tried++;
+    }
+  }
+  return good / tried;
+}
+
+/** Where the comet is resting after a list of launches. */
+export function restAfter(level, shots, from = start(level)) {
+  return shots.reduce((rest, shot) => {
+    const { body, angle, t } = fly(level, rest, shot);
+    return { body, angle, t };
+  }, from);
+}
+
 /** Run a search to its end in one go. */
 export function solve(level, options) {
   const work = search(level, options);

@@ -5,6 +5,7 @@ import { LEVELS } from '../src/content/levels.js';
 import { kindOf, WORLDS } from '../src/content/worlds.js';
 import { COMET, bodyAt, FIELD, fly, start } from '../src/core/physics.js';
 import { degrees } from '../src/core/progress.js';
+import { sturdiness } from '../src/core/search.js';
 
 const solutions = JSON.parse(readFileSync(new URL('./solutions.json', import.meta.url)));
 
@@ -44,5 +45,6 @@ LEVELS.forEach((level, k) => {
     const end = fly(level, start(level), curve);
     assert.equal(end.kind, 'hit');
     assert.ok(degrees(end.bend) >= level.goal);
+    assert.equal(sturdiness(level, start(level), curve, (level.goal * Math.PI) / 180), 1, 'survives an unsteady hand');
   });
 });

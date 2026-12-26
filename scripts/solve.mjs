@@ -8,7 +8,7 @@ import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 import { LEVELS } from '../src/content/levels.js';
 import { degrees } from '../src/core/progress.js';
-import { solve } from '../src/core/search.js';
+import { restAfter, solve, sturdiness } from '../src/core/search.js';
 
 if (isMainThread) {
   const results = [];
@@ -26,13 +26,22 @@ if (isMainThread) {
     });
   await Promise.all(Array.from({ length: Math.min(6, Math.max(1, availableParallelism() - 2)) }, work));
 
-  /** The gentlest launch that still reaches the level's curve goal. */
-  const curve = (k) => results[k]?.wins.filter((w) => degrees(w.bend) >= LEVELS[k].goal).sort((a, b) => a.bend - b.bend)[0];
+  /** The launch that reaches the level's curve goal and best forgives an unsteady hand. */
+  const curves = results.map((found, k) => {
+    const level = LEVELS[k];
+    const from = found && restAfter(level, found.shots.slice(0, -1));
+    const bend = (level.goal * Math.PI) / 180;
+    return found?.wins
+      .filter((w) => degrees(w.bend) >= level.goal)
+      .map((w) => ({ ...w, sturdy: sturdiness(level, from, w.shot, bend) }))
+      .sort((one, two) => two.sturdy - one.sturdy)[0];
+  });
+  const curve = (k) => curves[k];
 
   const pct = (v) => `${(v * 100).toFixed(1)}%`.padStart(6);
   LEVELS.forEach((level, k) => {
     const s = results[k];
-    const found = s ? `${s.launches} to hit  goal ${String(level.goal).padStart(3)} ${curve(k) ? 'reached' : 'MISSED '}  first launch hits ${pct(s.rate)}  is lost ${pct(s.lost)}` : 'no way found';
+    const found = s ? `${s.launches} to hit  goal ${String(level.goal).padStart(3)} ${curve(k) ? `reached, ${Math.round(curve(k).sturdy * 100)}% sturdy` : 'MISSED'}  first launch hits ${pct(s.rate)}  is lost ${pct(s.lost)}` : 'no way found';
     console.log(`${String(k + 1).padStart(2)}  ${level.name.padEnd(17)} ${found}`);
   });
   if (LEVELS.some((_, k) => !curve(k))) process.exitCode = 1;

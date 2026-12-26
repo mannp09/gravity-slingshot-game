@@ -29,7 +29,7 @@
 - **Gravity with one shortcut.** Every body pulls by the inverse square of its distance, and flights are stepped 120 times a second with [velocity Verlet](https://en.wikipedia.org/wiki/Verlet_integration#Velocity_Verlet), which keeps energy steady along a long curve. Worlds pull on the comet but not on each other, so moons run on fixed circles.
 - **Bend is measured, not judged.** At every step the angle between the old and new velocity is added up. Bounces are left out, so only gravity counts.
 - **The same launch always flies the same way.** The physics has no clock and no randomness of its own, so a level can be tested like any other function.
-- **Every level is proven.** [`scripts/solve.mjs`](scripts/solve.mjs) tries thousands of launches per level and only accepts ones whose neighbors work too. The tests replay its answers for all eighteen targets and all eighteen curve goals. The builder and the light bulb use the same search, a few milliseconds per frame.
+- **Every level is proven.** [`scripts/solve.mjs`](scripts/solve.mjs) tries thousands of launches per level and only accepts ones whose neighbors work too. The tests replay its answers for all eighteen targets and all eighteen curve goals, and check that aiming up to 0.4° off still gets there. The builder and the light bulb use the same search, a few milliseconds per frame.
 - **The grid is real information.** It bends toward everything that pulls and away from everything that pushes, by how strongly it does. On the title screen your pointer is a black hole.
 - **Links are checked.** A shared level is a short text of letters and whole numbers. Anything out of bounds, overlapping or incomplete is refused.
 
