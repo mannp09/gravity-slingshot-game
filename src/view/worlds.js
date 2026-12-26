@@ -1,7 +1,6 @@
 // Paints the worlds: planets, ice, suns, black holes, violet stars, targets.
 
-import { kindOf } from '../content/worlds.js';
-import { bodyAt } from '../core/physics.js';
+import { bodyAt, kindOf } from '../core/physics.js';
 import { disc, layer, ring, seeded, TAU } from './canvas.js';
 
 const HUES = { cobalt: 262, clay: 38, sand: 82, moss: 152, slate: 285 };

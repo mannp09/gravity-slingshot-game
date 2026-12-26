@@ -1,8 +1,7 @@
 // The page of levels, each with a small map of itself.
 
 import { LEVELS } from '../content/levels.js';
-import { kindOf } from '../content/worlds.js';
-import { bodyAt, FIELD } from '../core/physics.js';
+import { FIELD, bodyAt, kindOf } from '../core/physics.js';
 import { disc, ring } from './canvas.js';
 import { $, make } from './dom.js';
 

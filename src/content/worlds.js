@@ -8,5 +8,3 @@ export const WORLDS = {
   blackhole: { name: 'Black Hole', does: 'Pulls hard from far away. Keeps what it catches.' },
   pulsar: { name: 'Violet Star', does: 'Pushes instead of pulls.' },
 };
-
-export const kindOf = (body) => (body.target ? 'target' : body.kind ?? 'world');

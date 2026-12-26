@@ -1,6 +1,7 @@
 // Hands on the sky: drag to aim, hold to hurry, tap a world to ask about it.
 
-import { kindOf, WORLDS } from '../content/worlds.js';
+import { kindOf } from '../core/physics.js';
+import { WORLDS } from '../content/worlds.js';
 
 const LEAST_DRAG = 12;
 

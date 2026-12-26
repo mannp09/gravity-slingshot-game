@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LEVELS } from '../src/content/levels.js';
-import { kindOf, WORLDS } from '../src/content/worlds.js';
-import { COMET, bodyAt, FIELD, fly, start } from '../src/core/physics.js';
+import { WORLDS } from '../src/content/worlds.js';
+import { COMET, FIELD, bodyAt, fly, kindOf, start } from '../src/core/physics.js';
 import { degrees } from '../src/core/progress.js';
 import { sturdiness } from '../src/core/search.js';
 

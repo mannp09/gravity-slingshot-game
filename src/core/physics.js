@@ -13,6 +13,9 @@ export const MAX_FLIGHT = 12;
 const SURFACE_PULL = 900; // acceleration at the surface of an ordinary world
 const TILT = (86 * Math.PI) / 180; // how far from straight up a shot may lean
 
+/** What a body is: 'world', 'target', 'ice', 'sun', 'blackhole' or 'pulsar'. */
+export const kindOf = (body) => (body.target ? 'target' : body.kind ?? 'world');
+
 /** Where a body is, and how fast it moves, at time t. */
 export function bodyAt(body, t) {
   const o = body.orbit;

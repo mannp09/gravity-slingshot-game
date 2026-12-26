@@ -1,7 +1,6 @@
 // Levels people make: what is allowed, and how one fits in a link.
 
-import { kindOf } from '../content/worlds.js';
-import { COMET, FIELD } from './physics.js';
+import { COMET, FIELD, kindOf } from './physics.js';
 
 /** What can be placed, with sizes in world units. */
 export const PARTS = {

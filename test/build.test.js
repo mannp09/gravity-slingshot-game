@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kindOf } from '../src/content/worlds.js';
 import { add, fits, makeBody, MOST_BODIES, PARTS, place, read, removable, STARTER, toLevel, write } from '../src/core/build.js';
-import { fly, start } from '../src/core/physics.js';
+import { fly, kindOf, start } from '../src/core/physics.js';
 import { solve, trace } from '../src/core/search.js';
 
 const allFit = (bodies) => bodies.every((_, k) => fits(bodies, k));

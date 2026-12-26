@@ -1,7 +1,8 @@
 // Build a level by moving worlds around. A search runs the whole time and draws
 // a way to the target as soon as there is one.
 
-import { kindOf, WORLDS } from '../content/worlds.js';
+import { kindOf } from '../core/physics.js';
+import { WORLDS } from '../content/worlds.js';
 import { add, MOST_BODIES, PARTS, place, read, removable, STARTER, toLevel, write } from '../core/build.js';
 import { trace } from '../core/search.js';
 import { $, copy, make } from './dom.js';
