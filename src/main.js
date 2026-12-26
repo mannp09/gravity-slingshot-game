@@ -104,7 +104,7 @@ function showResult(bend, launches) {
   const better = index !== null && progress.record(index, bend, launches);
   $('result-name').textContent = nameFor(bend);
   $('result-text').textContent = [
-    `Gravity turned your path ${bend} degrees.`,
+    `Gravity turned your path ${bend} ${bend === 1 ? 'degree' : 'degrees'}.`,
     !level.goal ? '' : bend >= level.goal ? 'Curve goal reached.' : `The curve goal is ${level.goal}.`,
     better ? 'A new best.' : '',
   ].filter(Boolean).join(' ');
@@ -186,14 +186,25 @@ document.addEventListener('keydown', (event) => {
 });
 
 // Pick up where the last visit stopped.
-const opening = progress.best[progress.level] ? progress.nextOpen(progress.level) ?? 0 : progress.level;
-const linked = shared();
+const opening = () => (progress.best[progress.level] ? progress.nextOpen(progress.level) ?? 0 : progress.level);
+let linked = shared();
 if (!linked) builder.open(progress.draft);
-$('start').textContent = linked ? 'Play This Level' : progress.hits && !progress.done ? `Play Level ${opening + 1}` : 'Play';
+function nameStart() {
+  $('start').textContent = linked ? 'Play This Level' : progress.hits && !progress.done ? `Play Level ${opening() + 1}` : 'Play';
+}
+nameStart();
+function home() {
+  linked = false;
+  leaveLevel();
+  nameStart();
+  game.mode = 'title';
+  show('title');
+}
+for (const button of document.querySelectorAll('.home')) button.addEventListener('click', home);
 $('start').addEventListener('click', () => {
   sound.wake();
   if (linked) play(builder.level);
-  else pick(opening);
+  else pick(opening());
 });
 $('title-build').addEventListener('click', build);
 $('title-levels').addEventListener('click', () => picker.show());
@@ -211,7 +222,8 @@ window.addEventListener('hashchange', () => shared() && play(builder.level));
 
 function showSound() {
   $('sound').setAttribute('aria-pressed', sound.on);
-  $('sound').setAttribute('aria-label', sound.on ? 'Sound on' : 'Sound off');
+  $('sound').title = sound.on ? 'Sound on' : 'Sound off';
+  $('sound').setAttribute('aria-label', $('sound').title);
 }
 $('sound').addEventListener('click', () => {
   sound.on = !sound.on;
