@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lunar Links: Hit The Target With Gravity</title>
+  <title>Gravity Slingshot Game</title>
   <meta name="description" content="Launch a comet, bend it around planets, suns and black holes, and hit the target. Eighteen levels, and a builder for your own.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Lunar Links">
+  <meta property="og:title" content="Gravity Slingshot Game">
   <meta property="og:description" content="Launch a comet, bend it with gravity, hit the target.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mannp09.github.io/lunar-links/">
-  <meta property="og:image" content="https://mannp09.github.io/lunar-links/preview.png">
+  <meta property="og:url" content="https://mannp09.github.io/gravity-slingshot-game/">
+  <meta property="og:image" content="https://mannp09.github.io/gravity-slingshot-game/preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,19 +23,19 @@
   <canvas id="sky" aria-label="The sky. While playing, drag back and release to launch, or aim with the arrow keys and launch with Space. While building, press N to choose a world, arrow keys to move it, plus and minus to resize it, Delete to remove it." role="application" tabindex="0"></canvas>
 
   <main class="title">
-    <h1>Lunar Links</h1>
+    <h1>Gravity Slingshot Game</h1>
     <p>Bend a comet with gravity. Hit the target.</p>
     <div class="title-buttons">
       <button class="cta" id="start" type="button">Play</button>
       <button class="glass" id="title-levels" type="button">Levels</button>
       <button class="glass" id="title-build" type="button">Build Your Own</button>
     </div>
-    <p class="credit">Made by <a href="https://mannp.com">Mann Patel</a>. <a href="https://github.com/mannp09/lunar-links">Source on GitHub</a></p>
+    <p class="credit">Made by <a href="https://mannp.com">Mann Patel</a>. <a href="https://github.com/mannp09/gravity-slingshot-game">Source on GitHub</a></p>
   </main>
 
   <header class="hud playing">
     <div>
-      <p class="small"><button class="home" type="button">Lunar Links</button> <span id="level-number"></span></p>
+      <p class="small"><button class="home" type="button">Gravity Slingshot Game</button> <span id="level-number"></span></p>
       <h2 id="level-name"></h2>
     </div>
     <dl>
@@ -56,7 +56,7 @@
 
   <header class="hud building">
     <div>
-      <p class="small"><button class="home" type="button">Lunar Links</button> <span>Build Your Own</span></p>
+      <p class="small"><button class="home" type="button">Gravity Slingshot Game</button> <span>Build Your Own</span></p>
       <h2 id="build-status" aria-live="polite"></h2>
     </div>
     <button class="round" id="build-levels" type="button" aria-label="Levels" title="Levels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg></button>
@@ -108,7 +108,7 @@
     </div>
   </dialog>
 
-  <noscript><p class="noscript">Lunar Links needs JavaScript to fly the comet.</p></noscript>
+  <noscript><p class="noscript">This page needs JavaScript to fly the comet.</p></noscript>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   position: fixed; inset: 0; pointer-events: none; display: grid; align-content: start; justify-items: center; gap: 18px; padding: clamp(64px, 15vh, 160px) 24px 24px; text-align: center;
 }
 .title a, .title button { pointer-events: auto; }
-.title h1 { font-size: clamp(56px, 11vw, 136px); text-wrap: balance; }
+.title h1 { font-size: clamp(40px, 7.2vw, 104px); text-wrap: balance; }
 .title p { font-size: clamp(18px, 2vw, 22px); color: #d2d2d7; text-wrap: balance; }
 .title-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
 .title .credit { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--ink-2); }
@@ -75,7 +75,7 @@ dd small { font-size: 16px; font-weight: 500; color: var(--ink-2); }
   footer.hud { padding-bottom: 10px; }
   header.hud { padding-top: 8px; }
   .title { gap: 8px; padding-top: 28px; }
-  .title h1 { font-size: 60px; }
+  .title h1 { font-size: 37px; }
   .result { bottom: 10px; padding-block: 10px; }
   .result h2 { font-size: 24px; }
 }

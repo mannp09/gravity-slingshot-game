@@ -1,8 +1,8 @@
-# Lunar Links
+# Gravity Slingshot Game
 
 **Bend a comet with gravity and hit the target.** Every world pulls. Swing around planets, bounce off ice, stay clear of the suns, and see how much of the turning you can leave to gravity.
 
-### [Play Lunar Links](https://mannp09.github.io/lunar-links/)
+### [Play The Gravity Slingshot Game](https://mannp09.github.io/gravity-slingshot-game/)
 
 ![A comet's path curving around two black holes on its way to a red and white target](preview.png)
 
@@ -46,8 +46,8 @@ Plain JavaScript modules and one canvas. No engine, no build step, no dependenci
 ## Run It
 
 ```sh
-git clone https://github.com/mannp09/lunar-links.git
-cd lunar-links
+git clone https://github.com/mannp09/gravity-slingshot-game.git
+cd gravity-slingshot-game
 npx serve .
 npm test
 npm run solve
